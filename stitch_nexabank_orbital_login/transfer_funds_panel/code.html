@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexaBank - Transfer Funds</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#d8dadc",
+                      "secondary-fixed": "#b4ebff",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "background": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-fixed-dim": "#bcc7de",
+                      "tertiary-fixed": "#d8e3fb",
+                      "surface-container-low": "#f2f4f6",
+                      "primary-container": "#004ac6",
+                      "on-background": "#191c1e",
+                      "on-tertiary-container": "#bfcae1",
+                      "surface-container-highest": "#e0e3e5",
+                      "secondary-fixed-dim": "#3cd7ff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-bright": "#f7f9fb",
+                      "on-tertiary-fixed": "#111c2d",
+                      "on-primary-container": "#b8c8ff",
+                      "tertiary": "#333e51",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#737685",
+                      "on-secondary-fixed": "#001f27",
+                      "on-secondary-fixed-variant": "#004e5f",
+                      "inverse-surface": "#2d3133",
+                      "surface-variant": "#e0e3e5",
+                      "secondary-container": "#00d2fd",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "surface-tint": "#1b55d0",
+                      "primary": "#003594",
+                      "on-primary-fixed": "#00174b",
+                      "surface-container-high": "#e6e8ea",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "outline-variant": "#c3c6d6",
+                      "secondary": "#00677e",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#005669",
+                      "tertiary-container": "#4a5569",
+                      "surface-container": "#eceef0",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#3c475a",
+                      "on-error-container": "#93000a",
+                      "surface": "#f7f9fb",
+                      "on-surface-variant": "#434654",
+                      "on-surface": "#191c1e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "16px",
+                      "base": "4px",
+                      "lg": "40px",
+                      "container-max": "1440px",
+                      "md": "24px",
+                      "grid-gutter": "24px",
+                      "xs": "8px",
+                      "xl": "64px"
+              },
+              "fontFamily": {
+                      "data-mono": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "tech-mono": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        .tech-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        body {
+            background-color: #F7F9FB;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .ambient-shadow {
+            box-shadow: 0 4px 24px rgba(0, 74, 198, 0.08);
+        }
+        .glow-dot-green {
+            box-shadow: 0 0 8px #10B981;
+            background-color: #10B981;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased min-h-screen overflow-x-hidden relative">
+<!-- Atmospheric Orbs -->
+<div class="fixed top-20 left-[20%] w-[500px] h-[500px] bg-[#E0F2FE] rounded-full blur-[120px] opacity-30 pointer-events-none -z-10"></div>
+<div class="fixed bottom-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#E0F2FE] rounded-full blur-[150px] opacity-20 pointer-events-none -z-10"></div>
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col bg-slate-50 dark:bg-slate-900 w-[240px] fixed h-full left-0 top-0 border-r border-slate-200 dark:border-slate-800 shadow-[4px_0_24px_rgba(0,74,198,0.04)] py-6 px-4 z-50">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h1 class="font-display-lg text-[20px] leading-tight text-[#004AC6] dark:text-white tracking-tight">NexaBank</h1>
+<p class="font-data-mono text-[10px] text-surface-dim uppercase">Institutional Banking</p>
+</div>
+</div>
+<button class="mb-8 w-full bg-primary-container text-white py-2.5 rounded-DEFAULT font-data-mono flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+            New Transaction
+        </button>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-slate-500 dark:text-slate-400 hover:text-[#004AC6] hover:bg-[#004AC6]/5 dark:hover:bg-blue-900/20 transition-colors font-data-mono" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-[#004AC6] dark:text-blue-400 font-semibold border-r-2 border-[#004AC6] bg-[#004AC6]/5 font-data-mono" href="#">
+<span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span>
+<span>Transfers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-slate-500 dark:text-slate-400 hover:text-[#004AC6] hover:bg-[#004AC6]/5 dark:hover:bg-blue-900/20 transition-colors font-data-mono" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span>Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-slate-500 dark:text-slate-400 hover:text-[#004AC6] hover:bg-[#004AC6]/5 dark:hover:bg-blue-900/20 transition-colors font-data-mono" href="#">
+<span class="material-symbols-outlined" data-icon="credit_card">credit_card</span>
+<span>Cards</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-slate-500 dark:text-slate-400 hover:text-[#004AC6] hover:bg-[#004AC6]/5 dark:hover:bg-blue-900/20 transition-colors font-data-mono mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-200 px-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-slate-200">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="professional corporate headshot of a man in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9tJsfkBHnGiTzCmSYTLH2NVN1aXOLwEBX-FopN2al7YhnT6Rcs8zPEtm1m8r1-7HVcY4wHZrtHnrCE6n1eyqeUyGuK6gsKlhk4ApXCWlqc0_qhCi55WhPy_8U4XAdDHwLbfpPUd2bf5ZYwppPCvS0BmRi8Rce1iZHH-5irEF-s57bxc_ALyBLk29ys2YDC8ISQtMUJIlReIeGMldEAoK3Kgz_AdBaYMUuKlysxtlt9sQuAtc1FuMhSCeWlobRbDd_shDpCAT3r-M"/>
+</div>
+<div class="flex flex-col">
+<span class="font-data-mono text-on-surface">J. Doe</span>
+<span class="font-data-mono text-[10px] text-surface-dim">Admin</span>
+</div>
+<span class="w-2 h-2 rounded-full glow-dot-green ml-auto"></span>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="h-16 fixed top-0 right-0 left-0 md:left-[240px] z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 transition-all duration-200 ease-in-out shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-surface-dim text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-surface-container-low border border-slate-200 rounded-full font-data-mono text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" placeholder="Search transactions, accounts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+<button class="hover:text-[#004AC6] dark:hover:text-blue-300 cursor-pointer transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:text-[#004AC6] dark:hover:text-blue-300 cursor-pointer transition-colors">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-[88px] pb-12 px-6 md:px-8 ml-0 md:ml-[240px] max-w-container-max mx-auto">
+<div class="mb-8">
+<h2 class="font-display-lg text-[32px] leading-tight text-on-surface mb-2">Transfer Funds</h2>
+<p class="font-body-md text-surface-dim">Execute secure institutional transfers across internal or external accounts.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-grid-gutter items-start">
+<!-- Left Column: Transfer Form -->
+<div class="w-full lg:w-2/3 bg-surface-container-lowest rounded-xl border border-slate-200 ambient-shadow overflow-hidden flex flex-col">
+<div class="px-6 py-4 border-b border-slate-100 bg-white">
+<h3 class="font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="account_balance_wallet">account_balance_wallet</span>
+                        Transaction Details
+                    </h3>
+</div>
+<form class="p-6 flex flex-col gap-6 bg-white flex-1">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Source Account -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-on-surface-variant uppercase tracking-wider text-[11px]">Source Account</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border border-slate-200 rounded-DEFAULT px-4 py-3 font-data-mono text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all cursor-pointer">
+<option>Main Operating - ****4592 ($1,240,500.00)</option>
+<option>Payroll Reserve - ****8831 ($450,000.00)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-surface-dim pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Destination Account -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-on-surface-variant uppercase tracking-wider text-[11px]">Destination Account Number</label>
+<input class="w-full bg-white border border-slate-200 rounded-DEFAULT px-4 py-3 font-tech-mono text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all placeholder:font-body-md placeholder:text-surface-dim" placeholder="e.g. 0987654321" type="text"/>
+</div>
+</div>
+<!-- Amount -->
+<div class="flex flex-col gap-2 mt-2">
+<label class="font-label-caps text-on-surface-variant uppercase tracking-wider text-[11px]">Amount (USD)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 font-tech-mono text-primary-container text-lg">$</span>
+<input class="w-full bg-white border border-slate-200 rounded-DEFAULT pl-10 pr-4 py-4 font-tech-mono text-[24px] text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all placeholder:text-surface-dim" placeholder="0.00" type="text"/>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-2 mt-2">
+<label class="font-label-caps text-on-surface-variant uppercase tracking-wider text-[11px]">Description <span class="text-surface-dim normal-case tracking-normal">(Optional)</span></label>
+<input class="w-full bg-white border border-slate-200 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" placeholder="Enter transfer details..." type="text"/>
+</div>
+<div class="mt-6 pt-6 border-t border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-2 text-surface-dim font-data-mono text-[12px]">
+<span class="material-symbols-outlined text-[16px]" data-icon="lock">lock</span>
+                            End-to-end encrypted
+                        </div>
+<button class="bg-[#004AC6] text-white px-8 py-3 rounded-DEFAULT font-data-mono flex items-center justify-center gap-2 hover:bg-surface-tint transition-all hover:shadow-[0_0_15px_rgba(0,74,198,0.4)]" type="button">
+<span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span>
+                            Execute Transfer
+                        </button>
+</div>
+</form>
+</div>
+<!-- Right Column: Info Sidebar -->
+<div class="w-full lg:w-1/3 flex flex-col gap-grid-gutter">
+<!-- Card 1: How It Works -->
+<div class="bg-surface-container-lowest rounded-xl border border-slate-200 ambient-shadow overflow-hidden p-6">
+<h4 class="font-headline-sm text-[18px] text-on-surface mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+<span class="text-[#004AC6]">⚡</span> How It Works
+                    </h4>
+<ul class="flex flex-col gap-3 font-body-md text-[14px] text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px] mt-0.5" data-icon="check_circle">check_circle</span>
+<span>BST searches both accounts in <span class="font-tech-mono text-[#004AC6] bg-[#004AC6]/5 px-1 rounded">O(log n)</span></span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px] mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Balance validation prevents overdrafts</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px] mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Both LinkedLists updated atomically in <span class="font-tech-mono text-[#004AC6] bg-[#004AC6]/5 px-1 rounded">O(1)</span></span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px] mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Unique Transaction ID issued for tracking</span>
+</li>
+</ul>
+</div>
+<!-- Card 2: Complexity -->
+<div class="bg-surface-container-lowest rounded-xl border border-slate-200 ambient-shadow overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100">
+<h4 class="font-headline-sm text-[18px] text-on-surface flex items-center gap-2">
+<span>📊</span> Complexity
+                        </h4>
+</div>
+<div class="p-0">
+<table class="w-full text-left border-collapse">
+<tbody>
+<tr class="border-b border-slate-100 last:border-0 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-6 font-data-mono text-[13px] text-on-surface-variant">BST Search</td>
+<td class="py-3 px-6 text-right font-tech-mono text-[13px] text-[#004AC6]">O(log n)</td>
+</tr>
+<tr class="bg-[#F7F9FB] border-b border-slate-100 last:border-0 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-6 font-data-mono text-[13px] text-on-surface-variant">LinkedList Insert</td>
+<td class="py-3 px-6 text-right font-tech-mono text-[13px] text-[#004AC6]">O(1)</td>
+</tr>
+<tr class="border-b border-slate-100 last:border-0 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-6 font-data-mono text-[13px] text-on-surface-variant">Balance Check</td>
+<td class="py-3 px-6 text-right font-tech-mono text-[13px] text-[#004AC6]">O(1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
